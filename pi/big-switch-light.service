@@ -1,0 +1,18 @@
+[Unit]
+Description=Big Switch HomeKit Accessory
+After=network-online.target avahi-daemon.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+Environment="DEVICE_PATH=/dev/input/by-id/usb-flehrad_BigSwitch_PCB-event-kbd"
+Environment="DEBOUNCE_SECONDS=0.5"
+Environment="PERSIST_FILE=/home/pi/big_switch_light/accessory.state"
+
+ExecStart=/home/pi/big_switch_light/venv/bin/python /home/pi/big_switch_light/switch_listener.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
